@@ -1,20 +1,37 @@
-# A proof of WOWII Conjecture 178 (draft) / WOWII 178 号猜想的证明（草稿）
+# WOWII Conjecture 178: an independent reproduction, Lean formalisation and equality-case analysis (draft) / WOWII 178 号猜想：独立复现、Lean 形式化与等号情形分析（草稿）
 
-> **Status / 状态:** Draft, awaiting peer review. This proof has
-> **not** yet been formally registered with the WOWII maintainer or
-> published. As of a wide-ranging search on 17 December 2026, no
-> public proof, counterexample or preprint of Conjecture 178 was
-> found (see below); this does not exclude unpublished or unindexed
-> work. Computational verification, an independent cross-check of
-> the argument, and a complete Lean formalisation of the main
-> theorem are done — see `verification/`. The equality-case
-> classification in the paper is not formalised.
+"> **Status / 状态 — correction (17 December 2026).** Conjecture 178
+> is **closed, proven**: the WOWII site records a proof by
+> **Austin Stubbs, 23 July 2026**, whose core argument (the two
+> lower bounds, the universal/non-universal case split, and the
+> separate $K_2$ case) is the same as the one reproduced here
+> (<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>).
+> The proof in this repository, derived independently on
+> 12 December 2026, is therefore an **independent reproduction, not
+> a first proof**, and must not be cited as one. An earlier version
+> of this README incorrectly stated that the conjecture was still
+> open with no public proof found; our search had relied on stale
+> June 2026 cached copies of the WOWII open/resolved lists and the
+> Stubbs record was not indexed by search engines (see the
+> correction note in
+> `verification/public-solution-search-2026-12-17.md`). What this
+> repository adds is the independent reproduction, a complete Lean
+> formalisation of the main theorem, computational verification,
+> and an equality-case analysis (not formalised). Draft, not
+> published.
 >
-> 草稿，待同行审阅。本证明**尚未**向 WOWII 维护者正式登记，也未
-> 发表。2026 年 12 月 17 日大范围检索未发现 178 号猜想的公开证明、
-> 反例或预印本（见下）；这不能排除未公开或未被索引的工作。代码
-> 验证、论证的独立交叉复核，以及主定理的完整 Lean 形式化均已
-> 完成，见 `verification/`。论文中的等号情形分类未形式化。
+> **状态更正（2026-12-17）。**178 号猜想已**关闭、已证明**：
+> WOWII 官网记录 **Austin Stubbs 于 2026 年 7 月 23 日**给出的
+> 证明，其核心论证（两下界、universal/非 universal 分情形、
+> $K_2$ 单独处理）与本仓库复现的论证相同
+> （<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>）。
+> 本仓库的证明于 2026 年 12 月 12 日独立导出，因此是**独立复现，
+> 不是首证**，不得作为首证引用。本 README 早期版本误称该猜想
+> 仍开放、未找到公开证明；此前检索依赖 2026 年 6 月的官网
+> open/resolved 列表旧缓存，且 Stubbs 的记录未被搜索引擎索引
+> （见 `verification/public-solution-search-2026-12-17.md` 的
+> 更正说明）。本仓库的增量是独立复现、主定理的完整 Lean
+> 形式化、代码验证与等号情形分析（未形式化）。草稿，未发表。
 
 ## The conjecture / 猜想陈述
 
@@ -58,9 +75,9 @@ $v$ 为中心的星形生成树有 $|V(G)|-1$ 片叶子。论文还分析了许�
 ## Contents / 文件说明
 
 - `paper/wowii-178-paper.tex` / `paper/wowii-178-paper.pdf` — the
-  paper draft (LaTeX source and compiled PDF, 9 pages).
+  paper draft (LaTeX source and compiled PDF, 10 pages).
   Author: Junyan Huang (黄俊彦), Wenzhou University （温州大学）.
-  论文初稿（LaTeX 源码与编译好的 PDF，9 页）；作者：黄俊彦，
+  论文初稿（LaTeX 源码与编译好的 PDF，10 页）；作者：黄俊彦，
   温州大学。
 - `verification/` — verification scripts and reports (see below).
   验证脚本与报告（见下）。
@@ -74,30 +91,29 @@ The paper is standard LaTeX (`article` with `amsmath`, `amssymb`,
 cd paper && pdflatex wowii-178-paper.tex && pdflatex wowii-178-paper.tex
 ```
 
-A compiled PDF (9 pages) is included at `paper/wowii-178-paper.pdf`.
+A compiled PDF (10 pages) is included at `paper/wowii-178-paper.pdf`.
 A GitHub Actions workflow (`.github/workflows/build-pdf.yml`) is
 also included to rebuild the PDF on push; it has not yet been run,
 so treat it as untested.
 
-论文为标准 LaTeX，编译好的 PDF（9 页）在
+论文为标准 LaTeX，编译好的 PDF（10 页）在
 `paper/wowii-178-paper.pdf`。本地有 TeX 时按上面命令编译两次即可。
 仓库附带 GitHub Actions 编译 workflow（尚未实际运行，未验证）。
 
 ## Verification status (17 December 2026) / 验证状态（2026-12-17）
 
-- **Public-solution search.** On 17 December 2026 we searched the
-  WOWII site (homepage last updated 14 December 2026; Conjecture 178
-  still listed as open and absent from the resolved list), the
-  Formal Conjectures database (178 not formalised there, unlike its
-  neighbours 176, 177, 180, 182–184), arXiv, Zenodo, OpenAlex /
-  Semantic Scholar, GitHub, Left to Solve and TheoremDB, by
-  conjecture number, by formula fragments, and by
-  `GraphConjecture178`. No public proof, counterexample, preprint,
-  formalisation or work-in-progress record for Conjecture 178 was
-  found. Caveat: the reachable open/resolved list copies date from
-  June 2026, and a search cannot exclude unpublished, unindexed or
-  privately submitted work. Full report:
-  `verification/public-solution-search-2026-12-17.md`.
+- **Prior proof (correction).** Conjecture 178 was already proved
+  by Austin Stubbs (23 July 2026) and is recorded as closed,
+  proven on the WOWII site
+  (<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>).
+  Our 17 December 2026 public-solution search missed this record:
+  the reachable open/resolved list copies dated from June 2026
+  (before Stubbs's proof) and the record was not indexed by search
+  engines. The search report is retained with a correction note:
+  `verification/public-solution-search-2026-12-17.md`. Priority
+  for the proof belongs to Stubbs; this repository is an
+  independent reproduction plus formalisation and equality-case
+  analysis.
 - **Computational verification (round 1).** An independent exact
   implementation checked about 47,160 graphs: all 27,475 labelled
   connected graphs on 2–6 vertices (exhaustive), 3,600 random
@@ -125,16 +141,14 @@ so treat it as untested.
   `leanprover-community/mathlib4` at rev `v4.37.0`, then run
   `lake env lean wowii-178-formal-proof.lean`.
 
-- **公开解检索。**2026 年 12 月 17 日检索了 WOWII 官网（主页
-  12 月 14 日更新，178 号仍标开放、不在已解决列表）、Formal
-  Conjectures（178 未被形式化收录，邻近的 176、177、180、182–184
-  均已收录）、arXiv、Zenodo、OpenAlex / Semantic Scholar、GitHub、
-  Left to Solve、TheoremDB，按编号、公式片段与
-  `GraphConjecture178` 多组关键词检索，未发现 178 号的公开证明、
-  反例、预印本、形式化或在做记录。保留：open/resolved 列表可达
-  副本为 2026 年 6 月抓取；检索不能排除未公开、未索引或私下提交
-  的工作。完整报告见
-  `verification/public-solution-search-2026-12-17.md`。
+- **先行证明（更正）。**178 号已由 Austin Stubbs 于 2026 年
+  7 月 23 日证明，WOWII 官网标为 closed, proven
+  （<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>）。
+  我们 2026 年 12 月 17 日的公开解检索漏检了这一记录：可达的
+  open/resolved 列表副本为 2026 年 6 月抓取（早于 Stubbs 的
+  证明），且该记录未被搜索引擎索引。检索报告保留原文并加更正
+  说明：`verification/public-solution-search-2026-12-17.md`。
+  证明的优先权归 Stubbs；本仓库是独立复现加形式化与等号分析。
 - **代码验证（第一轮）。**独立精确实现共检查约 47,160 个图：
   2–6 点全部 27,475 个标号连通图穷举、7–14 点随机连通图
   3,600 个、结构化图族 102 例、对抗性模拟退火 15,983 次评估，
@@ -161,8 +175,8 @@ so treat it as untested.
 
 This draft was prepared with substantial assistance from an AI system
 (Muse, by Meta). The AI assistance included: searching for an
-untouched open conjecture and checking whether it had been publicly
-solved; exploring and drafting the proof and the equality-case
+open conjecture and checking whether it had been publicly solved
+(a check that, as corrected above, missed Stubbs's prior proof); exploring and drafting the proof and the equality-case
 analysis; writing and running computational verification code;
 auditing the argument in multiple independent rounds; and drafting
 and revising the text and this repository. The author (Junyan Huang)
@@ -177,7 +191,8 @@ machine-verified in Lean (see `verification/`), while the
 equality-case classification has not been formalised.
 
 本初稿在 AI 系统（Meta 的 Muse）的大量协助下完成。AI 协助包括：
-搜寻未被公开解决的开放猜想并核查其公开状态；探索并起草证明与
+搜寻开放猜想并核查其公开状态（如上更正，该核查漏检了
+Stubbs 的先行证明）；探索并起草证明与
 等号情形分析；编写和运行代码验证；多轮独立审计论证；起草和
 修订论文文本与本仓库。作者（黄俊彦）确定选题标准、指挥工作并
 作出推进决定。AI 系统不是作者。作者对内容正确性负全部责任，
@@ -193,6 +208,8 @@ Creative Commons Attribution 4.0 International (CC BY 4.0); see
 ## Reference / 参考
 
 E. DeLaViña, *Written on the Wall II — Conjectures of Graffiti.pc*,
-University of Houston–Downtown, Conjecture 178 (8 August 2005).
-<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html>
-(accessed 17 December 2026; list last updated 14 December 2026).
+University of Houston–Downtown, Conjecture 178 (8 August 2005),
+recorded there as closed, proven, with proof by Austin Stubbs
+(23 July 2026).
+<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>
+(accessed 17 December 2026).

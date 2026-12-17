@@ -7,13 +7,19 @@ as of 17 December 2026. / 截至 2026 年 12 月 17 日，对
 ## Files / 文件
 
 - `public-solution-search-2026-12-17.md` — wide-ranging search for a
-  prior public solution (WOWII site, Formal Conjectures, arXiv,
-  Zenodo, OpenAlex / Semantic Scholar, GitHub, Left to Solve,
-  TheoremDB). Conclusion: no public proof, counterexample, preprint,
-  formalisation or work-in-progress record found as of
-  17 December 2026, with caveats stated in the report.
-  公开解大范围检索报告：截至 2026-12-17 未发现公开解，保留意见
-  见报告。
+  prior public solution, **with a correction note**: the search
+  missed the prior proof by Austin Stubbs (23 July 2026), recorded
+  as closed, proven on the WOWII site
+  (<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>),
+  because the reachable WOWII list copies were stale June 2026
+  caches and the record was not search-indexed. The original
+  report is retained for the record; its "no public solution"
+  conclusion is superseded. This repository is an independent
+  reproduction, not a first proof.
+  公开解检索报告，**含更正说明**：检索漏检了 Austin Stubbs
+  2026-07-23 的先行证明（官网标 closed, proven），原因是官网
+  列表可达副本为 2026 年 6 月旧缓存且记录未被索引。原报告保留，
+  其“未发现公开解”结论已被更正。本仓库为独立复现，非首证。
 - `code-verification-2026-12-17-round1.py` /
   `code-verification-2026-12-17-round1.md` — independent exact
   computational check (fixed seed, reproducible): all 27,475 labelled

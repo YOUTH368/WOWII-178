@@ -1,5 +1,19 @@
 # WOWII Conjecture 178 公开解大范围检索报告
 
+> **更正说明（2026-12-17 晚，实时核查后追加）。**本报告的结论
+> “未发现公开解”是**错误的**。UHD 官网
+> https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/
+> 已将 Conjecture 178 标为 **closed, proven**，证明记录为
+> **Austin Stubbs，2026-07-23**，核心论证与我们 2026-12-12 独立
+> 导出的证明相同（两下界 + universal/非 universal 分情形 +
+> K2 单独处理）。我们的证明是独立复现，**不是首证**，优先权归
+> Stubbs。漏检原因：检索时可达的 WOWII open/resolved 列表副本为
+> 2026 年 6 月抓取的旧缓存（早于 Stubbs 的证明，178 仍标 O），
+> 且官网的证明记录未被搜索引擎索引，编号/公式/姓名关键词检索均
+> 无命中。教训：选题核查必须查官网实时版本并核对抓取日期，
+> 不能以旧缓存列表为据。以下为原始报告，保留备查，其结论已被
+> 本更正取代。
+
 - 检索时间：2026-12-17 晚（Asia/Singapore）
 - 对象：Written on the Wall II（DeLaViña, Graffiti.pc）第 178 号猜想（2005-08-08）
   Ls(G)+b(G) ≥ max_v l(v) + max_e |N(e)|，连通简单图 n≥2。
